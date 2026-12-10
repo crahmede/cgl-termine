@@ -19,12 +19,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Termine abrufen
         run: python3 update_termine.py
+      - name: Prediger abrufen
+        env:
+          CT_TOKEN: ${{ secrets.CT_TOKEN }}
+        run: python3 update_prediger.py
       - name: Änderung speichern
         run: |
-          if [ -n "$(git status --porcelain termine.json)" ]; then
+          if [ -n "$(git status --porcelain termine.json prediger.json)" ]; then
             git config user.name "termine-bot"
             git config user.email "termine-bot@users.noreply.github.com"
-            git add termine.json
-            git commit -m "Termine aktualisiert"
+            git add termine.json prediger.json
+            git commit -m "Termine und Prediger aktualisiert"
             git push
           fi
