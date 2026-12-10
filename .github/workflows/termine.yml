@@ -2,8 +2,8 @@ name: Termine aus ChurchTools holen
 
 on:
   schedule:
-    - cron: "7,37 * * * *"     # alle 30 Minuten
-  workflow_dispatch: {}         # auch von Hand startbar
+    - cron: "7,37 * * * *"
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -22,6 +22,8 @@ jobs:
       - name: Prediger abrufen
         env:
           CT_TOKEN: ${{ secrets.CT_TOKEN }}
+          CT_USER: ${{ secrets.CT_USER }}
+          CT_PASS: ${{ secrets.CT_PASS }}
         run: python3 update_prediger.py
       - name: Änderung speichern
         run: |
